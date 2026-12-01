@@ -47,7 +47,7 @@ final class StarterKitPackageRegistry
                 ['migrate'],
             ],
             'laravel/pulse' => [
-                ['vendor:publish', '--provider=Laravel\\Pulse\\PulseServiceProvider'],
+                ['vendor:publish', '--provider=Laravel\Pulse\PulseServiceProvider'],
                 ['migrate'],
             ],
             'defstudio/telegraph' => [
@@ -58,11 +58,11 @@ final class StarterKitPackageRegistry
                 $usingSail ? ['ray:publish-config', '--docker'] : ['ray:publish-config'],
             ],
             'spatie/laravel-medialibrary' => [
-                ['vendor:publish', '--provider=Spatie\\MediaLibrary\\MediaLibraryServiceProvider', '--tag=medialibrary-migrations'],
+                ['vendor:publish', '--provider=Spatie\MediaLibrary\MediaLibraryServiceProvider', '--tag=medialibrary-migrations'],
                 ['migrate'],
             ],
             'spatie/laravel-permission' => [
-                ['vendor:publish', '--provider=Spatie\\Permission\\PermissionServiceProvider'],
+                ['vendor:publish', '--provider=Spatie\Permission\PermissionServiceProvider'],
                 ['optimize:clear'],
                 ['migrate'],
             ],

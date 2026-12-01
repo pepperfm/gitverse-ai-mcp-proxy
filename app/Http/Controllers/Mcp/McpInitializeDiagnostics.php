@@ -7,9 +7,7 @@ namespace App\Http\Controllers\Mcp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use stdClass;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 final class McpInitializeDiagnostics
 {
@@ -17,7 +15,8 @@ final class McpInitializeDiagnostics
         private readonly string $traceId,
         private readonly float $startedAt,
         private readonly mixed $requestId,
-    ) {}
+    ) {
+    }
 
     public static function start(Request $request): ?self
     {
@@ -32,7 +31,7 @@ final class McpInitializeDiagnostics
 
         $message = json_decode($body);
 
-        if (!$message instanceof stdClass || ($message->method ?? null) !== 'initialize') {
+        if (!$message instanceof \stdClass || ($message->method ?? null) !== 'initialize') {
             return null;
         }
 
@@ -77,7 +76,7 @@ final class McpInitializeDiagnostics
         ]);
     }
 
-    public function failed(Throwable $exception): void
+    public function failed(\Throwable $exception): void
     {
         $this->write('exception', [
             'exception' => get_class($exception),
@@ -97,9 +96,9 @@ final class McpInitializeDiagnostics
 
         return [
             'body_bytes' => $body === null ? null : strlen($body),
-            'json_object' => $message instanceof stdClass,
+            'json_object' => $message instanceof \stdClass,
             'jsonrpc_2_0' => ($message->jsonrpc ?? null) === '2.0',
-            'id_matches' => $message instanceof stdClass && property_exists($message, 'id') && $message->id === $this->requestId,
+            'id_matches' => $message instanceof \stdClass && property_exists($message, 'id') && $message->id === $this->requestId,
             'result_type' => get_debug_type($result),
             'error_type' => get_debug_type($error),
             'error_code' => is_int($error->code ?? null) ? $error->code : null,
@@ -135,7 +134,7 @@ final class McpInitializeDiagnostics
      */
     private function write(string $stage, array $context): void
     {
-        Log::warning('MCP initialize '.$stage, [
+        Log::warning('MCP initialize ' . $stage, [
             'trace_id' => $this->traceId,
             'elapsed_ms' => (int) round((microtime(true) - $this->startedAt) * 1000),
             ...$context,

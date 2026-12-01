@@ -15,7 +15,7 @@ class WithMiddleware
         $middleware->appendToGroup('web', HandleInertiaRequests::class);
 
         $middleware->redirectGuestsTo(
-            static fn (Request $request): string => match (true) {
+            static fn(Request $request): string => match (true) {
                 $request->is('panel', 'panel/*') => '/panel/login',
                 $request->is('oauth/authorize') => '/connect',
                 default => '/login',
@@ -23,7 +23,7 @@ class WithMiddleware
         );
 
         $middleware->redirectUsersTo(
-            static fn (Request $request): string => $request->is('panel', 'panel/*')
+            static fn(Request $request): string => $request->is('panel', 'panel/*')
                 ? '/panel'
                 : '/dashboard',
         );

@@ -60,7 +60,7 @@ it('finishes initialize as JSON and preserves the upstream session header', func
         'method' => 'initialize',
         'params' => [
             'protocolVersion' => '2025-11-25',
-            'capabilities' => new stdClass,
+            'capabilities' => new stdClass(),
             'clientInfo' => ['name' => 'test', 'version' => '1'],
         ],
     ]);
@@ -77,7 +77,7 @@ it('finishes initialize as JSON and preserves the upstream session header', func
     expect($result->capabilities->logging)->toBeInstanceOf(stdClass::class)
         ->and($result->capabilities->tools)->toBeInstanceOf(stdClass::class);
 
-    Http::assertSent(fn ($request): bool => $request->hasHeader('Authorization', 'Bearer personal-gitverse-token'));
+    Http::assertSent(fn($request): bool => $request->hasHeader('Authorization', 'Bearer personal-gitverse-token'));
 });
 
 it('logs initialize transport and JSON shapes without recording secrets', function (): void {
@@ -100,7 +100,7 @@ it('logs initialize transport and JSON shapes without recording secrets', functi
         'method' => 'initialize',
         'params' => [
             'protocolVersion' => '2025-11-25',
-            'capabilities' => new stdClass,
+            'capabilities' => new stdClass(),
             'clientInfo' => ['name' => 'private-client-name', 'version' => '1'],
         ],
     ])->assertOk();
@@ -166,7 +166,7 @@ it('finishes SSE tools/list at the matching JSON-RPC result rather than streamin
         ->assertJsonPath('id', 2)
         ->assertJsonPath('result.tools.1.name', 'get_my_user_info');
 
-    Http::assertSent(fn ($request): bool => $request->hasHeader('Mcp-Session-Id', 'upstream-session'));
+    Http::assertSent(fn($request): bool => $request->hasHeader('Mcp-Session-Id', 'upstream-session'));
 });
 
 it('proxies individual tools/call requests with the users own PAT', function (): void {
@@ -180,7 +180,7 @@ it('proxies individual tools/call requests with the users own PAT', function ():
         'jsonrpc' => '2.0',
         'id' => 'user-info',
         'method' => 'tools/call',
-        'params' => ['name' => 'get_my_user_info', 'arguments' => new stdClass],
+        'params' => ['name' => 'get_my_user_info', 'arguments' => new stdClass()],
     ])->assertOk()->assertJsonPath('result.content.0.type', 'text');
 
     Http::assertSent(function ($request): bool {
@@ -198,7 +198,7 @@ it('acknowledges MCP notifications without opening a response stream', function 
     $this->postJson('/mcp', [
         'jsonrpc' => '2.0',
         'method' => 'notifications/initialized',
-        'params' => new stdClass,
+        'params' => new stdClass(),
     ])->assertStatus(202)->assertContent('');
 });
 

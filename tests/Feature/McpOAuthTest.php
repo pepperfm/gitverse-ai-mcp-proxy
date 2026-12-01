@@ -33,7 +33,7 @@ function gatewayAuthorizationUrl(string $clientId): string
 {
     $verifier = str_repeat('A', 64);
 
-    return 'https://proxy.example.test/oauth/authorize?'.http_build_query([
+    return 'https://proxy.example.test/oauth/authorize?' . http_build_query([
         'client_id' => $clientId,
         'redirect_uri' => 'https://chatgpt.com/connector_platform_oauth_redirect',
         'response_type' => 'code',
@@ -192,7 +192,7 @@ it('validates GitVerse tokens through the authenticated user API instead of MCP 
         ])->assertRedirect();
 
     Http::assertSentCount(1);
-    Http::assertSent(static fn ($request): bool => $request->method() === 'GET'
+    Http::assertSent(static fn($request): bool => $request->method() === 'GET'
         && $request->url() === 'https://api.gitverse.ru/user'
         && $request->hasHeader('Authorization', 'Bearer test-gitverse-secret')
         && $request->hasHeader('Accept', 'application/vnd.gitverse.object+json;version=1'));
@@ -318,8 +318,8 @@ it('proxies the current Passport users credential, not another users credential'
     Passport::actingAs($second, ['gitverse:access']);
     $this->postJson('/mcp', ['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])->assertOk();
 
-    Http::assertSent(fn ($request): bool => $request->hasHeader('Authorization', 'Bearer first-token'));
-    Http::assertSent(fn ($request): bool => $request->hasHeader('Authorization', 'Bearer second-token'));
+    Http::assertSent(fn($request): bool => $request->hasHeader('Authorization', 'Bearer first-token'));
+    Http::assertSent(fn($request): bool => $request->hasHeader('Authorization', 'Bearer second-token'));
 });
 
 it('rejects Passport users without the GitVerse scope', function (): void {

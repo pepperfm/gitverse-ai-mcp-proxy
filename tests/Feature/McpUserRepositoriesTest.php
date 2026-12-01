@@ -178,7 +178,7 @@ it('returns an MCP tool error without exposing upstream error bodies', function 
         'jsonrpc' => '2.0',
         'id' => 7,
         'method' => 'tools/call',
-        'params' => ['name' => 'list_user_repositories', 'arguments' => new stdClass],
+        'params' => ['name' => 'list_user_repositories', 'arguments' => new stdClass()],
     ]);
 
     $response->assertOk()->assertJsonPath('result.isError', true);
@@ -193,7 +193,7 @@ it('requires Passport authorization before serving local tools', function (): vo
         'jsonrpc' => '2.0',
         'id' => 1,
         'method' => 'tools/call',
-        'params' => ['name' => 'list_user_repositories', 'arguments' => new stdClass],
+        'params' => ['name' => 'list_user_repositories', 'arguments' => new stdClass()],
     ])->assertUnauthorized();
 
     Http::assertNothingSent();

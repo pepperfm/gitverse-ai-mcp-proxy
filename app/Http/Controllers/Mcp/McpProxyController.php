@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Psr\Http\Message\StreamInterface;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 final class McpProxyController
 {
@@ -21,7 +20,7 @@ final class McpProxyController
 
         try {
             $response = $this->proxy($request, $diagnostics);
-        } catch (Throwable $exception) {
+        } catch (\Throwable $exception) {
             $diagnostics?->failed($exception);
 
             throw $exception;
@@ -74,7 +73,7 @@ final class McpProxyController
             && ($message['params']['name'] ?? null) === ListUserRepositoriesTool::NAME
             && array_key_exists('id', $message)
         ) {
-            $result = (new ListUserRepositoriesTool)->execute(
+            $result = (new ListUserRepositoriesTool())->execute(
                 $message['params']['arguments'] ?? [],
                 $credential->encrypted_token,
             );
@@ -164,7 +163,7 @@ final class McpProxyController
                 (string) $upstream->header('Content-Type'),
                 $requestId,
             );
-        } catch (Throwable $exception) {
+        } catch (\Throwable $exception) {
             report($exception);
             $json = null;
         } finally {

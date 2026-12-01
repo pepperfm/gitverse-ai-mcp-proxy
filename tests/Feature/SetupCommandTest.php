@@ -168,7 +168,7 @@ it('defines observability package post install commands', function (): void {
         ['telescope:install'],
         ['migrate'],
     ])->and(StarterKitPackageRegistry::postInstallCommandsFor('laravel/pulse'))->toBe([
-        ['vendor:publish', '--provider=Laravel\\Pulse\\PulseServiceProvider'],
+        ['vendor:publish', '--provider=Laravel\Pulse\PulseServiceProvider'],
         ['migrate'],
     ]);
 });
@@ -204,26 +204,26 @@ it('adds sanctum api token support to the user model content', function (): void
     $addSanctumTrait->setAccessible(true);
 
     $content = <<<'PHP'
-<?php
+        <?php
 
-declare(strict_types=1);
+        declare(strict_types=1);
 
-namespace App\Models;
+        namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+        use Illuminate\Database\Eloquent\Factories\HasFactory;
+        use Illuminate\Foundation\Auth\User as Authenticatable;
+        use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
-{
-    use HasFactory, Notifiable;
-}
-PHP;
+        class User extends Authenticatable
+        {
+            use HasFactory, Notifiable;
+        }
+        PHP;
 
     $updated = $addSanctumTrait->invoke($command, $content);
 
     expect($updated)
-        ->toContain('use Laravel\\Sanctum\\HasApiTokens;')
+        ->toContain('use Laravel\Sanctum\HasApiTokens;')
         ->toContain('use HasApiTokens, HasFactory, Notifiable;');
 });
 
@@ -233,16 +233,16 @@ it('registers api routes in the bootstrap routing definition', function (): void
     $addApiRoutes->setAccessible(true);
 
     $content = <<<'PHP'
-<?php
+        <?php
 
-return Application::configure(basePath: dirname(__DIR__))
-    ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        commands: __DIR__ . '/../routes/console.php',
-        health: '/up',
-    )
-    ->create();
-PHP;
+        return Application::configure(basePath: dirname(__DIR__))
+            ->withRouting(
+                web: __DIR__ . '/../routes/web.php',
+                commands: __DIR__ . '/../routes/console.php',
+                health: '/up',
+            )
+            ->create();
+        PHP;
 
     $updated = $addApiRoutes->invoke($command, $content);
 

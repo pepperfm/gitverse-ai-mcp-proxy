@@ -22,7 +22,7 @@ it('refuses to overwrite an existing admin frontend file before copying anything
 
     $method = new ReflectionMethod(AdminPanelFrontendInstaller::class, 'publishPresetFiles');
 
-    expect($method->invoke(new AdminPanelFrontendInstaller))->toBeFalse();
+    expect($method->invoke(new AdminPanelFrontendInstaller()))->toBeFalse();
 });
 
 it('allows replacing only known Laravel skeleton files on initial admin installation', function (): void {
@@ -46,7 +46,7 @@ it('allows replacing only known Laravel skeleton files on initial admin installa
 
     $method = new ReflectionMethod(AdminPanelFrontendInstaller::class, 'publishPresetFiles');
 
-    expect($method->invoke(new AdminPanelFrontendInstaller))->toBeTrue();
+    expect($method->invoke(new AdminPanelFrontendInstaller()))->toBeTrue();
 });
 
 it('uses supported Nuxt UI and Inertia versions in the admin preset', function (): void {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Models\User;
 
 it('uses uuid primary keys for users', function (): void {
-    $user = new User;
+    $user = new User();
 
     expect($user->getKeyName())->toBe('id')
         ->and($user->getKeyType())->toBe('string')

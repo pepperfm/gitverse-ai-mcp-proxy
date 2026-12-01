@@ -249,12 +249,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
-=== pint/core rules ===
+=== pun/core rules ===
 
-# Laravel Pint Code Formatter
+# Pun PHP Formatting and Linting
 
-- If you have modified any PHP files, you must run `vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/pint --test --format agent`, simply run `vendor/bin/pint --format agent` to fix any formatting issues.
+- Call native PHP functions without a leading backslash.
+
+- If you have modified any PHP files, you must run `pun --agent format --dirty && pun --agent lint --fix --dirty && pun --agent format --dirty` before finalizing changes to ensure your code matches the project's expected style.
 
 === pest/core rules ===
 

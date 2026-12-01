@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
-Route::get('/', static fn (): Response => Inertia::render('Home'))->name('home');
+Route::get('/', static fn(): Response => Inertia::render('Home'))->name('home');
 
 Route::get('/connect', [GitVerseConnectController::class, 'create'])->middleware('throttle:30,1');
 Route::post('/connect', [GitVerseConnectController::class, 'store'])->middleware('throttle:5,1');

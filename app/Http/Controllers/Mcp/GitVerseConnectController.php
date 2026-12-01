@@ -78,7 +78,7 @@ final class GitVerseConnectController
 
         if (!$probe->successful()) {
             return back()->withErrors([
-                'gitverse_token' => 'Не удалось проверить токен: GitVerse API вернул HTTP '.$probe->status().'.',
+                'gitverse_token' => 'Не удалось проверить токен: GitVerse API вернул HTTP ' . $probe->status() . '.',
             ]);
         }
 

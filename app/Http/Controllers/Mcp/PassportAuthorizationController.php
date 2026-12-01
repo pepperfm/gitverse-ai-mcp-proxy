@@ -22,7 +22,7 @@ final class PassportAuthorizationController
         ResponseInterface $psrResponse,
         AuthorizationViewResponse $view,
         AuthorizationController $passport,
-    ): Response|AuthorizationViewResponse {
+    ): AuthorizationViewResponse|Response {
         if (
             $request->query('code_challenge_method') !== 'S256'
             || !is_string($request->query('code_challenge'))
